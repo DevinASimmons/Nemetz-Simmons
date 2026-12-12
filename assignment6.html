@@ -43,6 +43,11 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-ece42c8223ec2bf36298a08f122c9a68.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<meta name="shinylive:serviceworker_dir" content=".">
+<script src="site_libs/quarto-contrib/shinylive-0.11.1/shinylive/load-shinylive-sw.js" type="module"></script>
+<script src="site_libs/quarto-contrib/shinylive-0.11.1/shinylive/run-python-blocks.js" type="module"></script>
+<link href="site_libs/quarto-contrib/shinylive-0.11.1/shinylive/shinylive.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/shinylive-quarto-css/shinylive-quarto.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -125,8 +130,8 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Assignment 5</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link active" href="./assignment6.html" aria-current="page"> 
-<span class="menu-text">Assignment 6</span></a>
+    <a class="nav-link" href="./assignment8.qmd"> 
+<span class="menu-text">Assignment 8</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./assignment9.html"> 
@@ -143,8 +148,25 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#part-1-running-and-customizing-sample-shiny-applications" id="toc-part-1-running-and-customizing-sample-shiny-applications" class="nav-link" data-scroll-target="#part-1-running-and-customizing-sample-shiny-applications">Part 1: Running and Customizing Sample Shiny Applications</a>
+  <ul class="collapse">
+  <li><a href="#a-running-the-sample-shiny-applications" id="toc-a-running-the-sample-shiny-applications" class="nav-link" data-scroll-target="#a-running-the-sample-shiny-applications">1.a: Running the Sample Shiny Applications</a>
+  <ul class="collapse">
+  <li><a href="#sample-application-1-hello-shiny" id="toc-sample-application-1-hello-shiny" class="nav-link" data-scroll-target="#sample-application-1-hello-shiny">Sample Application 1: Hello Shiny!</a></li>
+  <li><a href="#sample-application-2-shiny-text" id="toc-sample-application-2-shiny-text" class="nav-link" data-scroll-target="#sample-application-2-shiny-text">Sample Application 2: Shiny Text</a></li>
+  <li><a href="#sample-application-3-reactivity" id="toc-sample-application-3-reactivity" class="nav-link" data-scroll-target="#sample-application-3-reactivity">Sample Application 3: Reactivity</a></li>
+  <li><a href="#sample-application-4-miles-per-gallon" id="toc-sample-application-4-miles-per-gallon" class="nav-link" data-scroll-target="#sample-application-4-miles-per-gallon">Sample Application 4: Miles Per Gallon</a></li>
+  <li><a href="#sample-application-5-sliders" id="toc-sample-application-5-sliders" class="nav-link" data-scroll-target="#sample-application-5-sliders">Sample Application 5: Sliders</a></li>
+  </ul></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -168,8 +190,515 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<style>
+.app-frame {
+  width: 100%;
+  height: 700px;
+  border: 1px solid #d6dce5;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.app-section {
+  margin-top: 30px;
+  margin-bottom: 45px;
+}
+
+.app-link {
+  display: inline-block;
+  margin-top: 12px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+h2 {
+  margin-top: 35px;
+}
+
+@media (max-width: 768px) {
+  .app-frame {
+    height: 600px;
+  }
+}
+</style>
+<section id="introduction" class="level1">
+<h1>Introduction</h1>
+<p>This page presents sample and independently developed interactive R Shiny applications for Assignment 6 in EPPS 6356: Data Visualization. The projects use built-in R datasets and external research data to demonstrate interactive filtering, reactive programming, data visualization, and web-based application deployment.</p>
+<p>The applications were published using Posit Connect Cloud and GitHub Pages with Shinylive.</p>
+</section>
+<section id="part-1-running-and-customizing-sample-shiny-applications" class="level1">
+<h1>Part 1: Running and Customizing Sample Shiny Applications</h1>
+<section id="a-running-the-sample-shiny-applications" class="level2">
+<h2 class="anchored" data-anchor-id="a-running-the-sample-shiny-applications">1.a: Running the Sample Shiny Applications</h2>
+<p>The following five sample applications demonstrate the fundamental features of R Shiny, including interactive inputs, graphical outputs, data summaries, reactive expressions, and animation controls. Each application is embedded directly into this webpage using Shinylive, allowing users to interact with the applications without requiring a separate Shiny server.</p>
+<section id="sample-application-1-hello-shiny" class="level3">
+<h3 class="anchored" data-anchor-id="sample-application-1-hello-shiny">Sample Application 1: Hello Shiny!</h3>
+<p>This application demonstrates how user inputs can dynamically update a graphical output. Users can adjust the number of bins in a histogram displaying the waiting time between eruptions of the Old Faithful geyser.</p>
+<pre class="shinylive-r" data-engine="r"><code>#| '!! shinylive warning !!': |
+#|   shinylive does not work in self-contained HTML documents.
+#|   Please set `embed-resources: false` in your metadata.
+#| standalone: true
+#| viewerHeight: 550
+
+library(shiny)
+
+# Define UI for the histogram application
+ui &lt;- fluidPage(
+
+  titlePanel("Hello Shiny!"),
+
+  sidebarLayout(
+
+    sidebarPanel(
+
+      sliderInput(
+        inputId = "bins",
+        label = "Number of bins:",
+        min = 1,
+        max = 50,
+        value = 30
+      )
+
+    ),
+
+    mainPanel(
+
+      plotOutput(outputId = "distPlot")
+
+    )
+  )
+)
+
+# Define server logic
+server &lt;- function(input, output) {
+
+  output$distPlot &lt;- renderPlot({
+
+    x &lt;- faithful$waiting
+
+    bins &lt;- seq(
+      min(x),
+      max(x),
+      length.out = input$bins + 1
+    )
+
+    hist(
+      x,
+      breaks = bins,
+      col = "#75AADB",
+      border = "white",
+      xlab = "Waiting time to next eruption (in mins)",
+      main = "Histogram of waiting times"
+    )
+
+  })
+}
+
+# Create Shiny application
+shinyApp(ui = ui, server = server)</code></pre>
+<p><strong>Data source:</strong> R built-in <code>faithful</code> dataset.</p>
+</section>
+<section id="sample-application-2-shiny-text" class="level3">
+<h3 class="anchored" data-anchor-id="sample-application-2-shiny-text">Sample Application 2: Shiny Text</h3>
+<p>This application demonstrates how Shiny can display statistical summaries and data tables. Users can select one of three built-in R datasets and specify the number of observations displayed in the table.</p>
+<pre class="shinylive-r" data-engine="r"><code>#| '!! shinylive warning !!': |
+#|   shinylive does not work in self-contained HTML documents.
+#|   Please set `embed-resources: false` in your metadata.
+#| standalone: true
+#| viewerHeight: 650
+
+library(shiny)
+
+# Define UI for the dataset viewer
+ui &lt;- fluidPage(
+
+  titlePanel("Shiny Text"),
+
+  sidebarLayout(
+
+    sidebarPanel(
+
+      selectInput(
+        inputId = "dataset",
+        label = "Choose a dataset:",
+        choices = c("rock", "pressure", "cars")
+      ),
+
+      numericInput(
+        inputId = "obs",
+        label = "Number of observations to view:",
+        value = 10
+      )
+
+    ),
+
+    mainPanel(
+
+      verbatimTextOutput("summary"),
+
+      tableOutput("view")
+
+    )
+  )
+)
+
+# Define server logic
+server &lt;- function(input, output) {
+
+  # Return the selected dataset
+  datasetInput &lt;- reactive({
+
+    switch(
+      input$dataset,
+      "rock" = rock,
+      "pressure" = pressure,
+      "cars" = cars
+    )
+
+  })
+
+  # Generate a statistical summary
+  output$summary &lt;- renderPrint({
+
+    dataset &lt;- datasetInput()
+
+    summary(dataset)
+
+  })
+
+  # Display the selected number of observations
+  output$view &lt;- renderTable({
+
+    head(datasetInput(), n = input$obs)
+
+  })
+
+}
+
+# Create Shiny application
+shinyApp(ui = ui, server = server)</code></pre>
+<p><strong>Data source:</strong> R built-in <code>rock</code>, <code>pressure</code>, and <code>cars</code> datasets.</p>
+</section>
+<section id="sample-application-3-reactivity" class="level3">
+<h3 class="anchored" data-anchor-id="sample-application-3-reactivity">Sample Application 3: Reactivity</h3>
+<p>This application demonstrates reactive programming in Shiny. Users can change the caption, select a dataset, and adjust the number of observations displayed, while the relevant outputs automatically update in response to their selections.</p>
+<pre class="shinylive-r" data-engine="r"><code>#| '!! shinylive warning !!': |
+#|   shinylive does not work in self-contained HTML documents.
+#|   Please set `embed-resources: false` in your metadata.
+#| standalone: true
+#| viewerHeight: 700
+
+library(shiny)
+
+# Define UI for the dataset viewer
+ui &lt;- fluidPage(
+
+  titlePanel("Reactivity"),
+
+  sidebarLayout(
+
+    sidebarPanel(
+
+      textInput(
+        inputId = "caption",
+        label = "Caption:",
+        value = "Data Summary"
+      ),
+
+      selectInput(
+        inputId = "dataset",
+        label = "Choose a dataset:",
+        choices = c("rock", "pressure", "cars")
+      ),
+
+      numericInput(
+        inputId = "obs",
+        label = "Number of observations to view:",
+        value = 10
+      )
+
+    ),
+
+    mainPanel(
+
+      h3(textOutput("caption", container = span)),
+
+      verbatimTextOutput("summary"),
+
+      tableOutput("view")
+
+    )
+  )
+)
+
+# Define server logic
+server &lt;- function(input, output) {
+
+  # Shared reactive expression
+  datasetInput &lt;- reactive({
+
+    switch(
+      input$dataset,
+      "rock" = rock,
+      "pressure" = pressure,
+      "cars" = cars
+    )
+
+  })
+
+  # Update the caption
+  output$caption &lt;- renderText({
+
+    input$caption
+
+  })
+
+  # Generate a statistical summary
+  output$summary &lt;- renderPrint({
+
+    dataset &lt;- datasetInput()
+
+    summary(dataset)
+
+  })
+
+  # Display the selected observations
+  output$view &lt;- renderTable({
+
+    head(datasetInput(), n = input$obs)
+
+  })
+
+}
+
+# Create Shiny application
+shinyApp(ui = ui, server = server)</code></pre>
+<p><strong>Data source:</strong> R built-in <code>rock</code>, <code>pressure</code>, and <code>cars</code> datasets.</p>
+</section>
+<section id="sample-application-4-miles-per-gallon" class="level3">
+<h3 class="anchored" data-anchor-id="sample-application-4-miles-per-gallon">Sample Application 4: Miles Per Gallon</h3>
+<p>This application explores the relationship between vehicle fuel efficiency and selected vehicle characteristics. Users can compare miles per gallon across cylinder counts, transmission types, and gear counts, with the option to display or hide outliers.</p>
+<pre class="shinylive-r" data-engine="r"><code>#| '!! shinylive warning !!': |
+#|   shinylive does not work in self-contained HTML documents.
+#|   Please set `embed-resources: false` in your metadata.
+#| standalone: true
+#| viewerHeight: 550
+
+library(shiny)
+library(datasets)
+
+# Prepare the data
+mpgData &lt;- mtcars
+
+mpgData$am &lt;- factor(
+  mpgData$am,
+  labels = c("Automatic", "Manual")
+)
+
+# Define UI
+ui &lt;- fluidPage(
+
+  titlePanel("Miles Per Gallon"),
+
+  sidebarLayout(
+
+    sidebarPanel(
+
+      selectInput(
+        "variable",
+        "Variable:",
+        c(
+          "Cylinders" = "cyl",
+          "Transmission" = "am",
+          "Gears" = "gear"
+        )
+      ),
+
+      checkboxInput(
+        "outliers",
+        "Show outliers",
+        TRUE
+      )
+
+    ),
+
+    mainPanel(
+
+      h3(textOutput("caption")),
+
+      plotOutput("mpgPlot")
+
+    )
+  )
+)
+
+# Define server logic
+server &lt;- function(input, output) {
+
+  # Shared reactive formula
+  formulaText &lt;- reactive({
+
+    paste("mpg ~", input$variable)
+
+  })
+
+  # Display the selected formula
+  output$caption &lt;- renderText({
+
+    formulaText()
+
+  })
+
+  # Generate the boxplot
+  output$mpgPlot &lt;- renderPlot({
+
+    boxplot(
+      as.formula(formulaText()),
+      data = mpgData,
+      outline = input$outliers,
+      col = "#75AADB",
+      pch = 19
+    )
+
+  })
+
+}
+
+# Create Shiny application
+shinyApp(ui = ui, server = server)</code></pre>
+<p><strong>Data source:</strong> R built-in <code>mtcars</code> dataset.</p>
+</section>
+<section id="sample-application-5-sliders" class="level3">
+<h3 class="anchored" data-anchor-id="sample-application-5-sliders">Sample Application 5: Sliders</h3>
+<p>This application demonstrates different types of slider inputs available in Shiny, including integer values, decimal values, numerical ranges, currency formatting, and animated sliders. The accompanying table automatically updates to display the current value of each input.</p>
+<pre class="shinylive-r" data-engine="r"><code>#| '!! shinylive warning !!': |
+#|   shinylive does not work in self-contained HTML documents.
+#|   Please set `embed-resources: false` in your metadata.
+#| standalone: true
+#| viewerHeight: 650
+
+library(shiny)
+
+# Define UI
+ui &lt;- fluidPage(
+
+  titlePanel("Sliders"),
+
+  sidebarLayout(
+
+    sidebarPanel(
+
+      # Integer slider
+      sliderInput(
+        "integer",
+        "Integer:",
+        min = 0,
+        max = 1000,
+        value = 500
+      ),
+
+      # Decimal slider
+      sliderInput(
+        "decimal",
+        "Decimal:",
+        min = 0,
+        max = 1,
+        value = 0.5,
+        step = 0.1
+      ),
+
+      # Range slider
+      sliderInput(
+        "range",
+        "Range:",
+        min = 1,
+        max = 1000,
+        value = c(200, 500)
+      ),
+
+      # Currency slider with animation
+      sliderInput(
+        "format",
+        "Custom Format:",
+        min = 0,
+        max = 10000,
+        value = 0,
+        step = 2500,
+        pre = "$",
+        sep = ",",
+        animate = TRUE
+      ),
+
+      # Looping animated slider
+      sliderInput(
+        "animation",
+        "Looping Animation:",
+        min = 1,
+        max = 2000,
+        value = 1,
+        step = 10,
+        animate = animationOptions(
+          interval = 300,
+          loop = TRUE
+        )
+      )
+
+    ),
+
+    mainPanel(
+
+      tableOutput("values")
+
+    )
+  )
+)
+
+# Define server logic
+server &lt;- function(input, output) {
+
+  # Create a reactive table of input values
+  sliderValues &lt;- reactive({
+
+    data.frame(
+
+      Name = c(
+        "Integer",
+        "Decimal",
+        "Range",
+        "Custom Format",
+        "Animation"
+      ),
+
+      Value = as.character(c(
+        input$integer,
+        input$decimal,
+        paste(input$range, collapse = " "),
+        input$format,
+        input$animation
+      )),
+
+      stringsAsFactors = FALSE
+
+    )
+
+  })
+
+  # Display the reactive table
+  output$values &lt;- renderTable({
+
+    sliderValues()
+
+  })
+
+}
+
+# Create Shiny application
+shinyApp(ui = ui, server = server)</code></pre>
 
 
+</section>
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
