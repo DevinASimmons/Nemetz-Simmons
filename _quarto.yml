@@ -1,0 +1,46 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "My Website"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: about.qmd
+        text: About
+      - href: projects.qmd
+        text: Projects
+
+      - text: Assignments
+        menu:
+          - href: fallplot.qmd
+            text: Fall
+          - href: assignment2.qmd
+            text: Assignment 2
+          - href: assignment3.qmd
+            text: Assignment 3
+          - href: assignment4.qmd
+            text: Assignment 4
+          - href: assignment5.qmd
+            text: Assignment 5
+          - href: assignment6.qmd
+            text: Assignment 6
+          - href: assignment8.qmd
+            text: Assignment 8
+          - href: assignment9.qmd
+            text: Assignment 9
+
+      - text: GIS Presentations
+        menu:
+          - href: presentation.qmd
+            text: Ukraine War Soil Contamination
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+
+editor: visual

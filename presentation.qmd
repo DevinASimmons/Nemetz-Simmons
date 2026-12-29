@@ -1,0 +1,8 @@
+---
+title: "Ukraine Soil GIS analysis"
+format: html
+---
+
+```{=html}
+<iframe src="https://docs.google.com/presentation/d/e/2PACX-1vQ1Z1jn7-RLk1AwhXaqhYppR0KPcYjVCVI8qOLFoQIph61RPpmYXxTfyyXpWpoZ9V7Dw56VYU0ckkYU/pubembed?start=false&loop=false&delayms=60000" frameborder="0" width="100%" height="569" allowfullscreen="true"></iframe>
+```
